@@ -105,6 +105,21 @@ TEST(Exceptions, expectthrow)
     EXPECT_THROW(throw std::runtime_error("something"), std::runtime_error);
 }
 
+TEST(Assertions, passing)
+{
+    ASSERT_TRUE(true);
+    ASSERT_FALSE(false);
+    ASSERT_EQ(1, 1);
+    ASSERT_NE(1, 2);
+    ASSERT_LT(1, 2);
+    ASSERT_LE(1, 2);
+    ASSERT_GT(2, 1);
+    ASSERT_GE(2, 1);
+    ASSERT_STREQ("abc", "abc");
+    ASSERT_STRNE("abc", "def");
+    ASSERT_THROW(throw std::runtime_error("something"), std::runtime_error);
+}
+
 TEST(Diagnostics, predicate_failure)
 {
     std::ostringstream output;

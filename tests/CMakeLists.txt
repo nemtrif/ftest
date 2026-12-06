@@ -21,3 +21,20 @@ target_compile_options(smoke PRIVATE
 
 
 add_test(smoke_test smoke)
+
+add_executable(assert_failure assert_failure.cpp)
+target_include_directories (assert_failure PUBLIC
+    ../
+)
+
+set_target_properties(assert_failure
+                      PROPERTIES
+                      CXX_STANDARD 98
+                      CXX_STANDARD_REQUIRED YES
+                      CXX_EXTENSIONS NO)
+
+target_compile_options(assert_failure PRIVATE
+    $<$<CXX_COMPILER_ID:MSVC>:/W4>
+    $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>)
+
+add_test(assert_failure_test assert_failure)

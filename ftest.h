@@ -377,7 +377,7 @@ do { \
     enum FTEST_EXCEPTION_OUTCOME {FTEST_NONE, FTEST_RIGHT_TYPE, FTEST_WRONG_TYPE}; \
     FTEST_EXCEPTION_OUTCOME ftest_caught_it = FTEST_NONE; \
     try { what ; } \
-    catch (exception_type &) { ftest_caught_it = FTEST_RIGHT_TYPE; } \
+    catch (const exception_type &) { ftest_caught_it = FTEST_RIGHT_TYPE; } \
     catch (...) { ftest_caught_it = FTEST_WRONG_TYPE; } \
     if (ftest_caught_it == FTEST_NONE) { \
         std::cout << __FILE__ << ":" << __LINE__ << ": Failure\n"; \
@@ -393,6 +393,33 @@ do { \
         status = ftest::Failed; \
     } \
 } while (false)
+
+#define FTEST_ASSERTION(assertion) \
+do { \
+    ftest::TestStatus ftest_status_before = status; \
+    status = ftest::Success; \
+    assertion; \
+    const bool ftest_assertion_failed = status == ftest::Failed; \
+    if (ftest_status_before == ftest::Failed || ftest_assertion_failed) \
+        status = ftest::Failed; \
+    else \
+        status = ftest_status_before; \
+    if (ftest_assertion_failed) \
+        return; \
+} while (false)
+
+#define ASSERT_TRUE(what) FTEST_ASSERTION(EXPECT_TRUE(what))
+#define ASSERT_FALSE(what) FTEST_ASSERTION(EXPECT_FALSE(what))
+#define ASSERT_EQ(a, b) FTEST_ASSERTION(EXPECT_EQ(a, b))
+#define ASSERT_NE(a, b) FTEST_ASSERTION(EXPECT_NE(a, b))
+#define ASSERT_LT(a, b) FTEST_ASSERTION(EXPECT_LT(a, b))
+#define ASSERT_LE(a, b) FTEST_ASSERTION(EXPECT_LE(a, b))
+#define ASSERT_GT(a, b) FTEST_ASSERTION(EXPECT_GT(a, b))
+#define ASSERT_GE(a, b) FTEST_ASSERTION(EXPECT_GE(a, b))
+#define ASSERT_STREQ(a, b) FTEST_ASSERTION(EXPECT_STREQ(a, b))
+#define ASSERT_STRNE(a, b) FTEST_ASSERTION(EXPECT_STRNE(a, b))
+#define ASSERT_THROW(what, exception_type) \
+    FTEST_ASSERTION(EXPECT_THROW(what, exception_type))
 
 #define TEST(f_test_case_name, f_test_name) \
 class F_TEST_##f_test_case_name##f_test_name : public ftest::Test \
