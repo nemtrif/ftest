@@ -38,3 +38,23 @@ target_compile_options(assert_failure PRIVATE
     $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>)
 
 add_test(assert_failure_test assert_failure)
+
+add_executable(multi_file_registration
+    multi_file_a.cpp
+    multi_file_b.cpp
+    multi_file_main.cpp)
+target_include_directories (multi_file_registration PUBLIC
+    ../
+)
+
+set_target_properties(multi_file_registration
+                      PROPERTIES
+                      CXX_STANDARD 98
+                      CXX_STANDARD_REQUIRED YES
+                      CXX_EXTENSIONS NO)
+
+target_compile_options(multi_file_registration PRIVATE
+    $<$<CXX_COMPILER_ID:MSVC>:/W4>
+    $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>)
+
+add_test(multi_file_registration_test multi_file_registration)

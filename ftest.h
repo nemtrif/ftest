@@ -164,6 +164,12 @@ private:
     std::vector<Test*>      m_tests;
 };
 
+inline TestDriver& get_testdriver()
+{
+    static TestDriver driver;
+    return driver;
+}
+
 inline bool string_eq(const char* a, const char* b)
 {
     // Two nulls are equal
@@ -327,12 +333,6 @@ inline void expect_string(const char* file, int line,
     }
 }
 
-#ifdef F_TEST_NO_MAIN
-extern TestDriver testdriver;
-#else
-TestDriver testdriver;
-#endif
-
 } // namespace ftest
 
 #define EXPECT_TRUE(what) \
@@ -431,14 +431,14 @@ public: \
     static bool m_registered; \
 }; \
 bool F_TEST_##f_test_case_name##f_test_name::m_registered = \
-    ftest::testdriver.add_test \
+    ftest::get_testdriver().add_test \
     (new F_TEST_##f_test_case_name##f_test_name(#f_test_name, #f_test_case_name)); \
 void F_TEST_##f_test_case_name##f_test_name::run_internal(ftest::TestStatus& status)
 
 #ifndef F_TEST_NO_MAIN
 int main (int /*argc*/, const char** /*argv*/)
 {    
-    return ftest::testdriver.run_tests();
+    return ftest::get_testdriver().run_tests();
 }
 #endif //F_TEST_NO_MAIN
 

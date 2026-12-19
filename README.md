@@ -36,7 +36,7 @@ Save the content to a cpp file, compile it and run it. The output should look li
 ```
 
 Some things to note:
-- The test program contains no `main()` function. It is provided by FTest, unless you define `F_TEST_NO_MAIN` before including ftest.h.
+- The test program contains no `main()` function. It is provided by FTest. For tests split across multiple source files, define `F_TEST_NO_MAIN` before including ftest.h in each file and provide a main that calls `ftest::get_testdriver().run_tests()`.
 - `TEST` macro takes two arguments: test case name ("Simple" in the previous example) and test name ("simple"). A test case is simply a group of related tests.
 - `EXPECT_TRUE` assertion is used to establish that a condition is true. FTest provides a limited number of assertions that can still be used to write simple and effective tests.
 - Each `EXPECT_*` assertion has an equivalent `ASSERT_*` assertion. `ASSERT_*` reports failures in the same way, then stops the current test immediately.
